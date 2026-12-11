@@ -139,6 +139,37 @@ _MIGRATIONS = [
             ALTER TABLE retailer_deal ADD COLUMN override_price_enforcement BOOLEAN DEFAULT FALSE;
             """
     ),
+    TableMigration(
+        version=1,
+        table_name="owned_book",
+        sql="""
+            CREATE TABLE owned_book
+            (
+                retailer        VARCHAR,
+                title           VARCHAR,
+                authors         VARCHAR,
+                format          VARCHAR,
+                ebook_asin      VARCHAR,
+                audiobook_isbn  VARCHAR,
+                image_url       VARCHAR,
+                first_seen      TIMESTAMP_NS,
+                last_seen       TIMESTAMP_NS
+            );
+            """
+    ),
+    TableMigration(
+        version=1,
+        table_name="owned_book_sync_history",
+        sql="""
+            CREATE TABLE owned_book_sync_history
+            (
+                retailer            VARCHAR,
+                timepoint           TIMESTAMP_NS,
+                ran_successfully    BOOLEAN,
+                details             VARCHAR
+            );
+            """
+    ),
 ]
 
 

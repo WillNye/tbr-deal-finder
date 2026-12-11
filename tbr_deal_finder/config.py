@@ -1,5 +1,5 @@
 import configparser
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Union
 
@@ -37,7 +37,9 @@ class Config:
     tracked_retailers: list[str]
     max_price: float = 8.0
     min_discount: int = 30
-    run_time: datetime = datetime.now()
+    # A factory, not datetime.now(): that default is evaluated once at import, so
+    # every Config would carry the time the process started.
+    run_time: datetime = field(default_factory=datetime.now)
 
     # Both of these are only used if tracking deals on Audible
     is_kindle_unlimited_member: bool = False

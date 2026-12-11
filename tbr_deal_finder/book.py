@@ -234,14 +234,20 @@ def prune_retailer_deal_table(
     db_conn: duckdb.DuckDBPyConnection,
     config: Optional[Config] = None
 ):
+    # Deals are never marked deleted, so the latest row per retailer/format reads as
+    # active until it is pruned. A book drops a format once that format is owned
+    # (e.g. N/A -> E-Book after buying the audiobook) and is no longer priced in it,
+    # so its last price in that format would otherwise stay "active" forever.
+    # N/A means every format is tracked.
     db_conn.execute("""
     DELETE FROM retailer_deal rd
     WHERE NOT EXISTS (
-        SELECT 1 
-        FROM tbr_book b 
+        SELECT 1
+        FROM tbr_book b
         WHERE rd.title = b.title AND rd.authors = b.authors
+          AND (b.format = $any_format OR b.format = rd.format)
     )
-    """)
+    """, dict(any_format=BookFormat.NA.value))
 
     if config:
         db_conn.execute(

@@ -3,6 +3,15 @@
 
 ---
 
+## 0.5.1 (December 11, 2026)
+
+BUG Fixes:
+* Fix deals still showing for a book after buying it in that format (e.g. an audiobook deal staying under All Active Deals after buying the audiobook).
+* Fix owned books briefly showing up as deals when a retailer returns an incomplete library. 
+* Fix every deal check in the same app session being recorded at the time the app was opened.
+
+---
+
 ## 0.5.0 (October 19, 2026)
 
 Notes:

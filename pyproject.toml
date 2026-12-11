@@ -1,6 +1,6 @@
 [project]
 name = "tbr-deal-finder"
-version = "0.5.0"
+version = "0.5.1"
 description = "Track price drops and find deals on books in your TBR list across audiobook and ebook formats."
 readme = "README.md"
 requires-python = ">=3.13"
@@ -52,3 +52,8 @@ webview_flutter_android = "4.10.1"
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

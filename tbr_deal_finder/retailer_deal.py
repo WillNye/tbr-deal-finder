@@ -1,7 +1,7 @@
 import asyncio
 import copy
 from collections import defaultdict
-from datetime import timedelta
+from datetime import datetime, timedelta
 from typing import Optional
 
 import pandas as pd
@@ -303,6 +303,9 @@ async def _get_latest_deals(config: Config):
 
     books: list[Book] = []
     unknown_books: list[Book] = []
+    # Always refetch here, so a book bought since the last sync stops showing as a
+    # deal now. Everything after this in the run reads the refreshed copy.
+    await get_owned_books(config, force_refresh=True)
     tbr_books = await get_tbr_books(
         config,
         False,
@@ -338,6 +341,9 @@ async def _get_latest_deals(config: Config):
 
 
 async def get_latest_deals(config: Config) -> bool:
+    # Every row this run writes is keyed by run_time, so each run needs its own.
+    # The GUI keeps a single Config for the whole session.
+    config.run_time = datetime.now()
     try:
         await _get_latest_deals(config)
     except Exception as e:

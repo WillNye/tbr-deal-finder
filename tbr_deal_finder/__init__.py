@@ -1,5 +1,5 @@
 from pathlib import Path
 
-__VERSION__ = "0.5.0"
+__VERSION__ = "0.5.1"
 
 QUERY_PATH = Path(__file__).parent.joinpath("queries")

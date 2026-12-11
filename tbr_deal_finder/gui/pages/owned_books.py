@@ -5,7 +5,7 @@ import flet as ft
 from tbr_deal_finder.book import Book
 from tbr_deal_finder.gui.pages.base_book_page import BaseBookPage
 from tbr_deal_finder.gui.widgets import book_tile_card, cover_image_for_format, truncate_title
-from tbr_deal_finder.owned_books import get_owned_books
+from tbr_deal_finder.owned_books import get_owned_books, owned_books_are_fresh
 
 logger = logging.getLogger(__name__)
 
@@ -43,8 +43,10 @@ class OwnedBooksPage(BaseBookPage):
         self.app.disable_navigation()
         
         try:
-            # Run the async operation directly
-            await self.app.auth_all_configured_retailers()
+            # A fresh stored library is read without touching the retailers,
+            # so only check sign-ins when a library is about to be fetched.
+            if not owned_books_are_fresh(self.app.config):
+                await self.app.auth_all_configured_retailers()
             self.items = await get_owned_books(self.app.config)
             self.apply_filters()
         except Exception as e:
